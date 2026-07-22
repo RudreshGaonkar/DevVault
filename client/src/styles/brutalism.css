@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@700;800&family=JetBrains+Mono&display=swap');
+
+:root {
+  /* Surface & Foundation (Light Brutalist) */
+  --bg-color: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: #000000;
+  
+  --text-main: #000000;
+  --text-muted: #444444;
+
+  /* Accents (Neo-Brutalist) */
+  --primary-accent: #AA3BFF;  /* Radiant Purple */
+  --secondary-accent: #00FFD1; /* Cyan */
+  --warning-accent: #FFE600;  /* Yellow */
+  --danger-accent: #FF3B3B;   /* Red */
+
+  /* Hard UI Tokens */
+  --border-thick: 3px solid #000000;
+  --border-thin: 2px solid #000000;
+  --shadow-hard: 6px 6px 0px #000000;
+  --shadow-hover: 8px 8px 0px #000000;
+  --shadow-pressed: 0px 0px 0px #000000;
+
+  /* Fonts */
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  font-weight: 800;
+  color: #000000;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+/* Neo-Brutalist Card */
+.brutalist-card {
+  background: var(--card-bg);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+  padding: 2.5rem;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  position: relative;
+}
+
+.brutalist-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.brutalist-card:active {
+  transform: translate(6px, 6px);
+  box-shadow: var(--shadow-pressed);
+}
+
+/* Brutalist Button */
+.brutalist-button {
+  background-color: var(--card-bg);
+  color: var(--text-main);
+  font-family: var(--font-heading);
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+  outline: none;
+}
+
+.brutalist-button:hover {
+  background-color: var(--primary-accent);
+  color: #000;
+}
+
+.brutalist-button:active {
+  transform: translate(6px, 6px);
+  box-shadow: var(--shadow-pressed);
+}
+
+.brutalist-button.primary {
+  background-color: var(--primary-accent);
+}
+
+.brutalist-button.secondary {
+  background-color: var(--secondary-accent);
+}
+
+.brutalist-button.danger {
+  background-color: var(--danger-accent);
+  color: #000;
+}
+
+/* Brutalist Input */
+.brutalist-input {
+  width: 100%;
+  padding: 1rem;
+  border: var(--border-thick);
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  outline: none;
+  background: #ffffff;
+  transition: border-color 0.1s ease;
+}
+
+.brutalist-input:focus {
+  background-color: #fafafa;
+}
+
+.brutalist-input:read-only {
+  background-color: #e5e7eb;
+  cursor: not-allowed;
+}
+
+/* Utilities */
+.grid-vault {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2.5rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.3rem 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  border: var(--border-thin);
+  background: #ffffff;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.status-indicator {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  border: 2px solid #000;
+  margin-right: 0.5rem;
+}
+
+.status-active {
+  background-color: var(--secondary-accent);
+}
+
+/* Terminal Frame Utility */
+.terminal-frame {
+  background-color: #000000;
+  color: #00ff00;
+  padding: 1.5rem;
+  border: var(--border-thick);
+  box-shadow: var(--shadow-hard);
+  font-family: var(--font-mono);
+  overflow-x: auto;
+}
